@@ -6,33 +6,40 @@ description: The page you are looking for does not exist or has moved.
 eleventyExcludeFromCollections: true
 ---
 <main id="main" class="mx-auto max-w-3xl px-4 py-16">
+  <p class="arc-cmd mb-2" aria-hidden="true"><span>$</span> cd: no such file or directory</p>
   <h1 class="text-4xl font-bold tracking-tight">Page not found</h1>
-  <p class="mt-4 text-lg text-neutral-700 dark:text-neutral-300">Sorry, that page does not exist or has moved. <a href="/" class="underline">Go to the home page</a> or try one of these.</p>
+  <p class="mt-4 text-lg text-neutral-700 dark:text-neutral-300">Sorry, that page does not exist or has moved. <a href="/" class="arc-link">Go to the home page</a> or try one of these.</p>
   {%- if site.key == "blog" %}
-  <h2 class="mt-10 text-xl font-semibold">Latest posts</h2>
-  <ul class="mt-3 list-disc space-y-1 pl-5">
-    {%- for post in collections.posts | head(5) %}
-    <li><a href="{{ post.url }}" class="underline">{{ post.data.title }}</a></li>
-    {%- endfor %}
-  </ul>
-  <h2 class="mt-8 text-xl font-semibold">Popular tags</h2>
-  <ul class="mt-3 flex flex-wrap gap-2 text-sm">
-    {%- for t in collections.taxonomies | popularTerms("tags", 8) %}
-    <li><a href="{{ t.url }}" class="arc-chip">#{{ t.name }}</a></li>
-    {%- endfor %}
-  </ul>
+  <section class="arc-widget mt-8">
+    <h2 class="arc-label mb-2"><span aria-hidden="true">&gt; </span>Latest posts</h2>
+    <ul class="space-y-1">
+      {%- for post in collections.posts | head(5) %}
+      <li><a href="{{ post.url }}" class="hover:underline decoration-(--c)">{{ post.data.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <section class="arc-widget mt-8">
+    <h2 class="arc-label mb-2"><span aria-hidden="true">&gt; </span>Popular tags</h2>
+    <ul class="flex flex-wrap gap-2 text-sm">
+      {%- for t in collections.taxonomies | popularTerms("tags", 8) %}
+      <li><a href="{{ t.url }}" class="arc-chip">#{{ t.name }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
   {%- elif site.key == "work" %}
-  <h2 class="mt-10 text-xl font-semibold">Latest work</h2>
-  <ul class="mt-3 list-disc space-y-1 pl-5">
-    {%- for project in collections.projects | head(5) %}
-    <li><a href="{{ project.url }}" class="underline">{{ project.data.title }}</a></li>
-    {%- endfor %}
-  </ul>
-  <p class="mt-6"><a href="/technologies/" class="underline">Browse by technology</a></p>
+  <section class="arc-widget mt-8">
+    <h2 class="arc-label mb-2"><span aria-hidden="true">&gt; </span>Latest work</h2>
+    <ul class="space-y-1">
+      {%- for project in collections.projects | head(5) %}
+      <li><a href="{{ project.url }}" class="hover:underline decoration-(--c)">{{ project.data.title }}</a></li>
+      {%- endfor %}
+    </ul>
+  </section>
+  <p class="mt-6"><a href="/technologies/" class="arc-link">Browse by technology</a></p>
   {%- else %}
-  <ul class="mt-10 list-disc space-y-1 pl-5">
-    <li><a href="{{ site.sites.blog.origin }}/" class="underline">Read the blog</a></li>
-    <li><a href="{{ site.sites.work.origin }}/" class="underline">See my work</a></li>
+  <ul class="mt-10 flex flex-wrap gap-3">
+    <li><a href="{{ site.sites.blog.origin }}/" class="arc-btn">Read the blog</a></li>
+    <li><a href="{{ site.sites.work.origin }}/" class="arc-btn">See my work</a></li>
   </ul>
   {%- endif %}
 </main>

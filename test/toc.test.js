@@ -16,7 +16,7 @@ test("toc lồng h2 > h3", () => {
   const out = toc(doc(500));
   assert.equal(
     out,
-    '<ol><li><a href="#a">A</a><ol><li><a href="#a1">A1</a></li><li><a href="#a2">A2</a></li></ol></li><li><a href="#b">B &amp; C</a><ol><li><a href="#b1">B1</a></li></ol></li></ol>',
+    '<ol role="list"><li><a href="#a">A</a><ol role="list"><li><a href="#a1">A1</a></li><li><a href="#a2">A2</a></li></ol></li><li><a href="#b">B &amp; C</a><ol role="list"><li><a href="#b1">B1</a></li></ol></li></ol>',
   );
 });
 

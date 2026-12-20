@@ -1,7 +1,8 @@
-import SITES, { currentSite } from "./sites.js";
+import SITES, { HUB, currentSite } from "./sites.js";
 
 const current = currentSite();
 const ga = process.env.GA4_ID;
+const logoToHub = current.logoHome === "hub";
 let ga4Id = null;
 if (ga) {
   if (/^G-[A-Z0-9]+$/.test(ga)) ga4Id = ga;
@@ -14,6 +15,11 @@ export default {
   url: current.origin,
   feed: current.feed,
   sites: SITES,
+  // Lối về hub (spec 007 FR-029 / FR-030): nguồn duy nhất là HUB.origin; đúng một trong hai — logo về hub, hoặc mục `~` trong menu.
+  hub: { url: `${HUB.origin}/`, label: "ngoclb.com" },
+  logoHref: logoToHub ? `${HUB.origin}/` : `${current.origin}/`,
+  logoLabel: logoToHub ? "ngoclb.com home" : `ngoclb — ${current.name} home`,
+  hubInMenu: !logoToHub,
   title: "ngoclb",
   description: current.description,
   author: "ngoclb",

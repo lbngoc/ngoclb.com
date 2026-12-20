@@ -7,7 +7,7 @@
     {%- for t in tagList %}
     <li><a href="{{ t.url }}" class="arc-chip min-h-8">#{{ t.name }} <span class="ml-1 tabular-nums">{{ t.items.length }}</span></a></li>
     {%- endfor %}
-    <li><a href="/tags/" class="inline-flex min-h-8 items-center px-2 py-1 text-primary-700 underline dark:text-primary-400">All tags →</a></li>
+    <li><a href="/tags/" class="arc-link inline-flex min-h-8 items-center">All tags →</a></li>
   </ul>
 </section>
 {%- endif %}

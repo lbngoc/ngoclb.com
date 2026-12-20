@@ -20,7 +20,8 @@ test("origin không có / cuối", () => {
 test("chỉ blog có feed; about không có bình luận", () => {
   assert.deepEqual(Object.values(SITES).filter((s) => s.feed).map((s) => s.key), ["blog"]);
   assert.equal(SITES.about.comments, false);
-  assert.equal(SITES.work.comments && SITES.blog.comments, true);
+  assert.equal(SITES.blog.comments, true);
+  assert.equal(SITES.work.comments, false);
 });
 
 test("outDir và taxonomy theo registry", () => {

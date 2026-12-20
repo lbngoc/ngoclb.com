@@ -87,6 +87,34 @@ test("(7) class arc- trong .prose / .toc / #comments ⇒ lỗi; ngoài vùng đ�
   assert.deepEqual(errs({ pages: [page("/y/", { main: '<main><div class="prose"><p>a</p></div><a class="arc-chip" href="/">ok</a></main>' })] }), []);
 });
 
+test("(7) #comments cho phép arc-btn / arc-btn--*, vẫn cấm arc-label", () => {
+  const c = (inner) => errs({ pages: [page("/y/", { main: `<main><section id="comments">${inner}</section></main>` })] });
+  assert.deepEqual(c('<button class="arc-btn">Show</button><button class="arc-btn arc-btn--solid">x</button>'), []);
+  assert.ok(c('<h2 class="arc-label">C</h2>').some((e) => /#comments/.test(e)));
+  assert.ok(c('<button class="arc-btn arc-chip">x</button>').some((e) => /#comments/.test(e)));
+});
+
+test("(10) .toc / .arc-after / .arc-dialog khai transition ⇒ lỗi", () => {
+  assert.ok(errs({ css: CSS_OK + ".toc a{transition:color .2s}" }).some((e) => /\.toc/.test(e)));
+  assert.ok(errs({ css: CSS_OK + ".arc-after{transition:all .2s}" }).some((e) => /arc-after/.test(e)));
+  assert.ok(errs({ css: CSS_OK + ".arc-dialog{animation:x 1s}" }).some((e) => /arc-dialog/.test(e)));
+});
+
+const POST = "/2020/01/x/";
+const postPage = (main) => errs({ pages: [page(POST, { main: `<main>${main}</main>` })] }).filter((e) => /US7|toc|arc-after/.test(e));
+const GOOD_TOC = '<section data-widget="toc" class="arc-widget"><h2 class="arc-label">t</h2><nav class="toc"><ol role="list"><li><a href="#a">A</a></li></ol></nav></section>';
+test("(14) blog: TOC rail / mobile / ol / vùng sau bài", () => {
+  assert.deepEqual(postPage(GOOD_TOC), []);
+  assert.ok(postPage(GOOD_TOC.replace(' class="arc-widget"', "")).some((e) => /arc-widget/.test(e)));
+  assert.ok(postPage('<section data-widget="toc" class="arc-widget"><nav class="toc"><h2 class="arc-label">t</h2><ol role="list"><li>a</li></ol></nav></section>').some((e) => /arc-label/.test(e)));
+  assert.ok(postPage('<details><div class="toc"><ol role="list"><li>a</li></ol></div></details>').some((e) => /details/.test(e)));
+  assert.deepEqual(postPage('<details class="arc-widget"><div class="toc"><ol role="list"><li>a</li></ol></div></details>'), []);
+  assert.ok(postPage(GOOD_TOC.replace('<ol role="list">', "<ol>")).some((e) => /role="list"/.test(e)));
+  assert.ok(postPage('<section id="comments"></section>').some((e) => /arc-after/.test(e)));
+  assert.ok(postPage('<section aria-labelledby="related-title"></section>').some((e) => /arc-after/.test(e)));
+  assert.deepEqual(postPage('<div class="arc-after"><section id="comments"></section><section aria-labelledby="related-title"></section></div>'), []);
+});
+
 test("(8) <body> thiếu arc-<site> ⇒ lỗi; đủ ⇒ ok (không nhầm arc-blogger)", () => {
   assert.ok(errs({ pages: [page("/z/", { body: '<body class="min-h-screen">' })] }).some((e) => /arc-blog/.test(e) && e.includes("/z/")));
   assert.ok(errs({ pages: [page("/z/", { body: '<body class="arc-blogger">' })] }).some((e) => /arc-blog/.test(e)));
@@ -140,4 +168,130 @@ test("(4) .arc-prompt thiếu aria-hidden, --n sai độ dài, lệnh không ASC
   assert.ok(e(prompt(long, { anim: true })).some((m) => /32/.test(m)));
   assert.deepEqual(e(prompt(long, { anim: false })), []);
   assert.deepEqual(e(prompt("cd /tags/" + "x".repeat(23), { anim: true })), []); // đúng 32 ký tự ⇒ vẫn gõ
+});
+
+// ---- Spec 007: (9) khung code, (10) vùng đọc tĩnh ----
+const prose = (inner) => page("/2020/01/x/", { main: `<main><div class="prose">${inner}</div></main>` });
+const frameErrs = (inner) => errs({ pages: [prose(inner)] }).filter((e) => /code-frame|<pre|data-lang/.test(e));
+
+test("(9) <pre> trong .prose nằm ngoài .code-frame ⇒ lỗi", () => {
+  assert.ok(frameErrs("<pre><code>x</code></pre>").length > 0);
+});
+test("(9) .code-frame có chữ ngoài pre hoặc 2 pre ⇒ lỗi", () => {
+  assert.ok(frameErrs('<div class="code-frame">oops<pre>x</pre></div>').length > 0);
+  assert.ok(frameErrs('<div class="code-frame"><pre>a</pre><pre>b</pre></div>').length > 0);
+  assert.ok(frameErrs('<div class="code-frame"></div>').length > 0);
+});
+test('(9) data-lang="text" hoặc "Bad Lang" ⇒ lỗi', () => {
+  assert.ok(frameErrs('<div class="code-frame" data-lang="text"><pre>x</pre></div>').length > 0);
+  assert.ok(frameErrs('<div class="code-frame" data-lang="Bad Lang"><pre>x</pre></div>').length > 0);
+});
+test("(9) khung hợp lệ ⇒ không lỗi; có số đo codeFrames / labeled", () => {
+  const html = '<div class="code-frame" data-lang="js"><pre tabindex="0">x</pre>\n</div><div class="code-frame"><pre tabindex="0">y</pre></div>';
+  assert.deepEqual(errs({ pages: [prose(html)] }), []);
+  const r = verifyArcade(input({ pages: [prose(html)] }));
+  assert.equal(r.info.codeFrames, 2);
+  assert.equal(r.info.labeled, 1);
+});
+test("(9-feed) feed: .code-frame có chữ ngoài pre ⇒ lỗi; feed hợp lệ hoặc vắng ⇒ không lỗi", () => {
+  const cdata = (h) => `<rss><channel><item><description><![CDATA[${h}]]></description></item></channel></rss>`;
+  const escaped = (h) => `<rss><channel><item><description>${h.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</description></item></channel></rss>`;
+  const bad = '<div class="code-frame">oops<pre>x</pre></div>';
+  const ok = '<div class="code-frame" data-lang="js"><pre>x</pre></div>';
+  assert.ok(errs({ feed: cdata(bad) }).some((e) => /feed/.test(e)));
+  assert.ok(errs({ feed: escaped(bad) }).some((e) => /feed/.test(e)));
+  assert.deepEqual(errs({ feed: cdata(ok) }), []);
+  assert.deepEqual(errs({ feed: escaped(ok) }), []);
+  assert.deepEqual(errs({}), []);
+});
+
+test("(10) .prose a{transition} hoặc .code-frame>pre{animation} ⇒ lỗi; transition:none ⇒ ok", () => {
+  assert.ok(errs({ css: CSS_OK + ".prose a{transition:color .2s}" }).some((e) => /transition|animation/.test(e) && /\.prose/.test(e)));
+  assert.ok(errs({ css: CSS_OK + ".code-frame>pre{animation:x 1s}" }).some((e) => /code-frame/.test(e)));
+  assert.ok(errs({ css: CSS_OK + ".arc-card--static{transition:transform .1s}" }).some((e) => /--static/.test(e)));
+  assert.deepEqual(errs({ css: CSS_OK + ".prose a{transition:none}.arc-window{animation:none}" }), []);
+  // quy tắc không liên quan vẫn được phép có transition
+  assert.deepEqual(errs({ css: CSS_OK + ".arc-btn{transition:transform .1s}" }), []);
+});
+
+// ---- Spec 007: (13) about ----
+const about = (main) => errs({ site: "about", cssGzip: BASE.about, pages: [page("/", { body: '<body class="arc-about">', main: `<main>${main}</main>` })] });
+const CMD = '<p class="arc-cmd" aria-hidden="true"><span>$</span> whoami</p>';
+
+test("(13) about: 2 .arc-cmd, thiếu aria-hidden, chữ không ASCII ⇒ lỗi", () => {
+  assert.ok(about(CMD + CMD).some((e) => /arc-cmd/.test(e)));
+  assert.ok(about('<p class="arc-cmd"><span>$</span> whoami</p>').some((e) => /aria-hidden/.test(e)));
+  assert.ok(about('<p class="arc-cmd" aria-hidden="true">$ whoamí</p>').some((e) => /ASCII/.test(e)));
+});
+test("(13) about: có .arc-typed hoặc .arc-prompt ⇒ lỗi", () => {
+  assert.ok(about(CMD + '<p class="arc-prompt" aria-hidden="true"><span class="arc-typed" style="--n:3">cd /</span></p>').length > 0);
+  assert.ok(about(CMD + '<span class="arc-typed" style="--n:1">x</span>').some((e) => /arc-typed/.test(e)));
+});
+test("(13) about: 1 .arc-cmd aria-hidden `$ whoami` ⇒ không lỗi; không có .arc-cmd cũng ok", () => {
+  assert.deepEqual(about(CMD), []);
+  assert.deepEqual(about("<h1>x</h1>"), []);
+});
+
+// ---- Spec 007: (12) cửa sổ project ----
+const proj = (url, main) => errs({ site: "work", cssGzip: BASE.work, pages: [page(url, { body: '<body class="arc-work">', main: `<main>${main}</main>` })] });
+const WIN = (slug = "foo") =>
+  `<div data-project-detail class="arc-window"><div class="arc-window__bar"><p class="arc-window__path" aria-hidden="true">~/work/${slug}</p><a href="/" class="arc-btn">← All work</a></div></div>`;
+
+test("(12) work: thiếu path / path không aria-hidden / chữ ≠ ~/work/<slug> / thiếu link ⇒ lỗi", () => {
+  assert.ok(proj("/foo/", '<div data-project-detail><a href="/">← All work</a></div>').some((e) => /arc-window__path/.test(e)));
+  assert.ok(proj("/foo/", WIN().replace(' aria-hidden="true"', "")).some((e) => /aria-hidden/.test(e)));
+  assert.ok(proj("/foo/", WIN("bar")).some((e) => /~\/work\/foo/.test(e)));
+  assert.ok(proj("/foo/", WIN().replace('<a href="/" class="arc-btn">← All work</a>', "")).some((e) => /All work/.test(e)));
+});
+test("(12) work: đủ ⇒ không lỗi, có projectWindows; trang không có [data-project-detail] ⇒ bỏ qua", () => {
+  assert.deepEqual(proj("/foo/", WIN()), []);
+  assert.deepEqual(proj("/other/", "<h1>work</h1>"), []);
+  const r = verifyArcade(input({ site: "work", cssGzip: BASE.work, pages: [page("/foo/", { body: '<body class="arc-work">', main: `<main>${WIN()}</main>` })] }));
+  assert.equal(r.info.projectWindows, 1);
+});
+
+// ---- Spec 007: (11) lối về hub ----
+const HUBA = (cls = "arc-nav") => `<a href="https://ngoclb.com/" class="${cls}"><span aria-hidden="true">~</span><span class="sr-only">ngoclb.com</span></a>`;
+const HUBM = '<a href="https://ngoclb.com/" class="arc-nav"><span aria-hidden="true">~&nbsp;</span>ngoclb.com</a>';
+const header = ({ logo = "https://blog.ngoclb.com/", desk = `<li>${HUBA()}</li><li><a href="/">Blog</a></li>`, mob = `<li>${HUBM}</li><li><a href="/">Blog</a></li>` } = {}) =>
+  `<header><a href="${logo}" aria-label="home">logo</a><nav aria-label="Main"><ul>${desk}</ul></nav><nav id="mobile-menu" aria-label="Mobile"><ul>${mob}</ul></nav></header>`;
+const hubErrs = (main, over = {}) =>
+  errs({ pages: [page("/2020/01/x/", { main: header(main) + "<main></main>", ...over })] }).filter((e) => /hub/.test(e));
+const hubPage = (site, hdr) => errs({ site, cssGzip: BASE[site], pages: [page("/z/", { body: `<body class="arc-${site}">`, main: hdr + "<main></main>" })] }).filter((e) => /hub/.test(e));
+
+test("(11) blog: header đúng ⇒ không lỗi", () => {
+  assert.deepEqual(hubPage("blog", header()), []);
+});
+test("(11) blog: thiếu link hub ở menu mobile / không phải mục đầu / 2 link hub / logo sai ⇒ lỗi", () => {
+  assert.ok(hubPage("blog", header({ mob: '<li><a href="/">Blog</a></li>' })).length > 0);
+  assert.ok(hubPage("blog", header({ desk: `<li><a href="/">Blog</a></li><li>${HUBA()}</li>` })).length > 0);
+  assert.ok(hubPage("blog", header({ desk: `<li>${HUBA()}</li><li>${HUBA()}</li>` })).length > 0);
+  assert.ok(hubPage("blog", header({ logo: "https://ngoclb.com/" })).length > 0);
+});
+test("(11) blog: link hub thiếu chữ ngoclb.com ⇒ lỗi", () => {
+  assert.ok(hubPage("blog", header({ desk: `<li><a href="https://ngoclb.com/">~</a></li>` })).length > 0);
+});
+test("(11) about: logo về hub, 0 link hub ở menu ⇒ ok; sai ⇒ lỗi", () => {
+  const ok = header({ logo: "https://ngoclb.com/", desk: '<li><a href="/">Blog</a></li>', mob: '<li><a href="/">Blog</a></li>' });
+  assert.deepEqual(hubPage("about", ok), []);
+  assert.ok(hubPage("about", header({ logo: "https://about.ngoclb.com/", desk: '<li><a href="/">Blog</a></li>', mob: '<li><a href="/">Blog</a></li>' })).length > 0);
+  assert.ok(hubPage("about", header({ logo: "https://ngoclb.com/" })).length > 0);
+});
+
+// ---- Spec 007: (15) work không bình luận; 404 có dòng lệnh tĩnh ----
+test("(15) work: trang có id=\"comments\" hoặc chữ giscus ⇒ lỗi; blog giữ nguyên", () => {
+  const w = (main, site = "work") => errs({ site, cssGzip: BASE[site], pages: [page("/x/", { body: `<body class="arc-${site}">`, main: `<main>${main}</main>` })] });
+  assert.ok(w('<section id="comments"></section>').some((e) => /comments|giscus/.test(e)));
+  assert.ok(w("<p>giscus</p>").some((e) => /giscus/.test(e)));
+  assert.deepEqual(w("<p>ok</p>"), []);
+  assert.deepEqual(w('<section id="comments"></section>', "blog").filter((e) => /bình luận/.test(e)), []);
+});
+test("(15) /404.html mọi site: 2 .arc-cmd, thiếu aria-hidden, không ASCII ⇒ lỗi; 1 hợp lệ ⇒ ok", () => {
+  for (const site of ["blog", "work", "about"]) {
+    const f = (main) => errs({ site, cssGzip: BASE[site], pages: [page("/404.html", { body: `<body class="arc-${site}">`, main: `<main>${main}</main>` })] });
+    assert.ok(f(CMD + CMD).some((e) => /arc-cmd/.test(e)), site);
+    assert.ok(f('<p class="arc-cmd"><span>$</span> cd</p>').some((e) => /aria-hidden/.test(e)), site);
+    assert.ok(f('<p class="arc-cmd" aria-hidden="true">$ cd: không</p>').some((e) => /ASCII/.test(e)), site);
+    assert.deepEqual(f(CMD), [], site);
+  }
 });

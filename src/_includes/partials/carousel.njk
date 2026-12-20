@@ -12,16 +12,17 @@
       {%- endfor %}
     </div>
     {%- if gallery.length > 1 %}
-    <button type="button" x-on:click="prev()" x-bind:disabled="index === 0" aria-label="Previous image" class="absolute left-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 disabled:opacity-30">{{ icon("chevron-left") }}</button>
-    <button type="button" x-on:click="next()" x-bind:disabled="index === total - 1" aria-label="Next image" class="absolute right-2 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80 disabled:opacity-30">{{ icon("chevron-right") }}</button>
+    <button type="button" x-on:click="prev()" x-bind:disabled="index === 0" aria-label="Previous image" class="arc-btn arc-btn--icon absolute left-2 top-1/2 -translate-y-1/2 disabled:opacity-30">{{ icon("chevron-left") }}</button>
+    <button type="button" x-on:click="next()" x-bind:disabled="index === total - 1" aria-label="Next image" class="arc-btn arc-btn--icon absolute right-2 top-1/2 -translate-y-1/2 disabled:opacity-30">{{ icon("chevron-right") }}</button>
     {%- endif %}
-    <a x-show="tall" x-cloak x-effect="$el.setAttribute('href', fullUrl)" target="_blank" rel="noopener" class="absolute bottom-2 right-2 rounded-full bg-black/60 px-3 py-1.5 text-sm text-white hover:bg-black/80">Open full image ↗</a>
+    <a x-show="tall" x-cloak x-effect="$el.setAttribute('href', fullUrl)" target="_blank" rel="noopener" class="arc-btn absolute bottom-2 right-2 min-h-11 text-sm">Open full image ↗</a>
   </div>
   {%- if gallery.length > 1 %}
-  <p aria-live="polite" class="py-2 text-center text-sm tabular-nums text-neutral-600 dark:text-neutral-400"><span x-text="index + 1">1</span>/{{ gallery.length }}</p>
+  <p aria-live="polite" class="sr-only"><span x-text="index + 1">1</span>/{{ gallery.length }}</p>
+  <p aria-hidden="true" class="arc-mono py-2 text-center text-sm tabular-nums text-neutral-600 dark:text-neutral-400">[ <span x-text="String(index + 1).padStart(2, '0')">01</span> / {{ ("0" + gallery.length) if gallery.length < 10 else gallery.length }} ]</p>
   <ul class="hidden shrink-0 justify-center gap-2 overflow-x-auto px-2 pb-2 lg:flex" aria-label="Thumbnails">
     {%- for img in gallery %}
-    <li><button type="button" x-on:click="go({{ loop.index0 }})" x-bind:aria-current="index === {{ loop.index0 }}" aria-label="Show image {{ loop.index }}" class="block h-14 w-20 overflow-hidden rounded border-2 border-transparent opacity-70 hover:opacity-100 aria-[current=true]:border-primary-600 aria-[current=true]:opacity-100"><img src="{{ img.src }}" alt="" loading="lazy" class="h-full w-full object-cover"></button></li>
+    <li><button type="button" x-on:click="go({{ loop.index0 }})" x-bind:aria-current="index === {{ loop.index0 }}" aria-label="Show image {{ loop.index }}" class="block h-14 w-20 overflow-hidden rounded-md border-2 border-(--arc-ink) opacity-70 hover:opacity-100 aria-[current=true]:border-[3px] aria-[current=true]:border-(--c) aria-[current=true]:opacity-100"><img src="{{ img.src }}" alt="" loading="lazy" class="h-full w-full object-cover"></button></li>
     {%- endfor %}
   </ul>
   {%- endif %}

@@ -115,3 +115,17 @@ test("heading-order: h1 → h3 được hạ về h2, không nhảy cấp", () =
   assert.match(html, /<h2 id="c">C<\/h2>/);
   assert.match(html, /<h3>D<\/h3>/);
 });
+
+test("highlight: bọc code-frame có nhãn ngôn ngữ (cả linenos), đúng 1 pre", () => {
+  for (const args of ['go', 'go "linenos=table"']) {
+    const html = render(`{{< highlight ${args} >}}\npackage main\n{{< /highlight >}}`);
+    assert.match(html, /^<div class="code-frame" data-lang="go"><pre/, args);
+    assert.equal((html.match(/<pre/g) || []).length, 1, args);
+  }
+});
+
+test("highlight: không tham số (mặc định text) ⇒ code-frame không data-lang", () => {
+  const html = render("{{< highlight >}}\nplain\n{{< /highlight >}}");
+  assert.match(html, /^<div class="code-frame"><pre/);
+  assert.doesNotMatch(html, /data-lang/);
+});
