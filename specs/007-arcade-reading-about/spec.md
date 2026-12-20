@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-19
 
-**Status**: Draft
+**Status**: Implemented (đóng 2026-12-20, xem "Đóng spec" ở cuối)
 
 **Input**: User description: "Spec 007 — mở rộng phong cách terminal + arcade (spec 006, specs/006-arcade-theme-sites:
 arcade.css + arcade-site.css, biến --c/--arc-ink/--arc-card/--arc-mono/--arc-muted/--on-c, font JetBrains Mono 700 tự
@@ -594,3 +594,38 @@ có ảnh đại diện + khối code `linenos`, `/404.html`; work `/`, `/techno
 - **Trang duyệt**: bài nháp `arcade-reading-sample` (`DRAFTS=true`), light / dark.
 - **Chỉnh sửa đã áp**: không — kiểu vùng đọc (khung code + nhãn, `##` / `###`, `>`, link, bảng, ảnh khối) được duyệt nguyên trạng.
 - **Ghi nhận ngoài phạm vi**: tác giả đề xuất làm nổi sidebar / TOC và đổi nền header bài — đã đưa vào spec 007 dưới dạng US7 (Clarifications 2026-12-19, FR-039..FR-045).
+
+## Đóng spec (2026-12-20)
+
+### Đã giao (merge vào main)
+
+- **PR #24** `feat/007-arcade-reading-about` — sửa có kiểm soát FR-004 / SC-002 của spec 006 (vùng đọc):
+  - **US1 thân bài (nhẹ)**: khung code viền mực + bóng 4 px + nhãn ngôn ngữ mono (bọc `div.code-frame[data-lang]` ở
+    tầng markdown `lib/markdown/reading-marks.js`, nhãn vẽ bằng CSS — 0 chữ thêm vào nội dung / feed); tiền tố `##` /
+    `###`, trích dẫn `>`, link gạch chân màu nhấn, bảng / ảnh khối có viền; `tabindex` cho mọi `pre`.
+  - **US2 about**: chân dung viền + bóng, chip kỹ năng / card kinh nghiệm tĩnh, nút liên hệ, `$ whoami` tĩnh.
+  - **US3**: trang mẫu nháp `arcade-reading-sample` (chỉ `DRAFTS=true`), đã duyệt nguyên trạng.
+  - **US5 lối về hub**: mục `~` đầu menu blog / work; logo about về `ngoclb.com`.
+  - **US6 cửa sổ project**: một khung cho trang + dialog, thanh `~/work/<slug>`, Close trên ray sticky (0 dòng JS đổi).
+  - **US7 TOC + quanh bài**: TOC trong `arc-widget` (không số, vạch mục đang đọc, `role="list"`), header bài viền dưới,
+    vùng "sau bài" nền nhạt.
+  - **US8 rà soát**: bỏ sticky cột thông tin và bình luận trang project work, `.arc-link` cho breadcrumb / "xem thêm",
+    bảng tin work, "Live site" meta, 404 cả 3 site, ảnh đại diện bài; sửa dòng trống của code `linenos` (lỗi có từ trước).
+  - `verify-arcade`: mốc CSS sau 006, kiểm (9)–(15) + kiểm feed.
+- **Kiểm**: `npm test` 304/304; `npm run build` xanh 4 site. CSS 14 404 B gzip (+1 231 B so với mốc 13 173, trần
+  + 4 096); 0 JS mới, 0 font mới. Chrome headless 16 trang × light / dark × 320 / 360 / 640 / 1280: 0 cuộn ngang, axe 0
+  critical / serious do spec này; reduced-motion / forced-colors / print đạt; Lighthouse mobile CLS 0–0.011, a11y 97–100,
+  perf 91–100.
+
+### Chưa làm, theo dõi sau release (không chặn đóng spec)
+
+Phần kiểm tự động của các task dưới đã đạt (ghi trong `tasks.md`); chỉ còn phần kiểm tay. Cột "Khi" là gợi ý.
+
+| Task | Việc | Khi |
+|------|------|-----|
+| T016 | So typography đoạn thường / TOC / khung giscus với `main` trước 007; đánh giá bằng mắt trang mẫu + 3 bài thật | sớm |
+| T021 | About: hover chip / card không nhúc nhích (xem mắt); so JSON-LD, `<title>`, meta, link CV với `main` trước 007 | sớm |
+| T032 | Work: phím ← → carousel; project 1 ảnh / không ảnh ở 360 / 768 / 1280 | sớm |
+| T038 | VoiceOver / NVDA đọc mục hub `~` là "ngoclb.com"; Voice Control "Click ngoclb.com" | khi kiểm a11y tay (gộp T049 của 006) |
+| T052 | VoiceOver đọc TOC là danh sách; ghi kết quả vào bảng "Mốc" (SC-013) | khi kiểm a11y tay (gộp T049 của 006) |
+| — | Lỗi axe có từ trước (ngoài spec): tương phản `.highlight-line` ở dark; `<a>` rỗng trong heading bài `console-delight` | sau |
