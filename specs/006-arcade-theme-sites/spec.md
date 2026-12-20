@@ -195,6 +195,7 @@ duyệt trang chủ + 1 trang danh sách + 1 bài của mỗi site; chạy kiể
 - **FR-004**: Vùng đọc MUST giữ nguyên trình bày hiện tại: thân bài viết và nội dung trang (typography, link trong bài,
   code block, bảng, trích dẫn, ảnh / chú thích ảnh, TOC, thanh tiến độ đọc, khung bình luận) trên trang bài viết, trang
   chi tiết project và trang about. Kiểm tra trước / sau trên vùng này không được có khác biệt thị giác.
+  > Sửa đổi có kiểm soát bởi spec 007 (`specs/007-arcade-reading-about`, FR-001).
 - **FR-005**: Các khung widget sidebar (phổ biến, chuyên mục, series, top tag, project gần đây, rail bài viết) MUST có
   viền mảnh màu viền theme và tiêu đề widget dạng nhãn mono kiểu dấu nhắc (ví dụ `> popular`; ký tự `>` là trang trí,
   ẩn với công nghệ hỗ trợ, tiêu đề vẫn là heading như hiện tại), **không** có bóng cứng và không hiệu ứng nổi / lún ở
@@ -276,6 +277,7 @@ duyệt trang chủ + 1 trang danh sách + 1 bài của mỗi site; chạy kiể
   ảnh chụp đối chiếu với hub.
 - **SC-002**: Vùng đọc của ít nhất 3 bài mẫu, 1 trang chi tiết project và trang about không có khác biệt thị giác so với
   trước spec (so ảnh chụp vùng nội dung, light + dark, 360 px + 1280 px).
+  > Sửa đổi có kiểm soát bởi spec 007 (`specs/007-arcade-reading-about`, FR-001).
 - **SC-003**: Kiểm tra tự động khả năng truy cập trên trang chủ, 1 trang danh sách và 1 trang chi tiết của mỗi site: 0 lỗi
   critical / serious; 100% cặp màu chữ / nền mới đạt AA ở cả hai theme.
 - **SC-004**: CLS ≤ 0.1 trên mobile ở lần truy cập đầu (cache trống) cho trang chủ mỗi site; điểm Lighthouse hiệu năng và
