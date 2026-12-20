@@ -4,9 +4,10 @@
 <main id="main" class="mx-auto max-w-3xl space-y-12 px-4 py-8">
   <section data-section="intro" aria-labelledby="about-title" class="flex flex-col gap-6 sm:flex-row sm:items-start">
     {%- if profile.avatar %}
-    <img src="{{ profile.avatar }}" alt="Portrait of {{ profile.name }}" width="160" height="160" class="h-32 w-32 shrink-0 rounded-full object-cover sm:h-40 sm:w-40">
+    <img src="{{ profile.avatar }}" alt="Portrait of {{ profile.name }}" width="160" height="160" class="arc-portrait h-32 w-32 shrink-0 sm:h-40 sm:w-40">
     {%- endif %}
     <div class="min-w-0">
+      <p class="arc-cmd mb-1" aria-hidden="true"><span>$</span> whoami</p>
       <h1 id="about-title" class="text-3xl font-bold tracking-tight sm:text-4xl">{{ profile.name }}</h1>
       <p class="mt-1 text-lg text-neutral-700 dark:text-neutral-300">{{ profile.role }}{% if profile.location %} · {{ profile.location }}{% endif %}</p>
       <p class="mt-1 text-neutral-700 dark:text-neutral-300">{{ profile.tagline }}</p>
@@ -28,9 +29,9 @@
     <dl class="space-y-4">
       {%- for g in profile.skills %}
       <div>
-        <dt class="text-sm font-semibold text-neutral-700 dark:text-neutral-300">{{ g.group }}</dt>
+        <dt class="arc-mono text-sm font-semibold text-neutral-700 dark:text-neutral-300">{{ g.group }}</dt>
         <dd class="mt-1"><ul class="flex flex-wrap gap-2 text-sm">
-          {%- for item in g.items %}<li class="rounded bg-neutral-100 px-2 py-1 dark:bg-neutral-800">{{ item }}</li>{% endfor %}
+          {%- for item in g.items %}<li class="arc-chip arc-chip--static">{{ item }}</li>{% endfor %}
         </ul></dd>
       </div>
       {%- endfor %}
@@ -41,17 +42,17 @@
   {%- if profile.experience.length %}
   <section data-section="experience" aria-labelledby="experience-title">
     <h2 id="experience-title" class="mb-3 text-xl font-semibold">Experience</h2>
-    <ol class="space-y-6 border-l border-neutral-300 pl-5 dark:border-neutral-700">
+    <ol class="space-y-6">
       {%- for e in profile.experience %}
-      <li>
-        <p class="text-sm text-neutral-600 dark:text-neutral-400">{{ e.start }} – {% if e.end %}{{ e.end }}{% elif e.current %}Present{% endif %}</p>
+      <li class="arc-card arc-card--static">
+        <p class="arc-mono text-sm text-neutral-600 dark:text-neutral-400">{{ e.start }} – {% if e.end %}{{ e.end }}{% elif e.current %}Present{% endif %}</p>
         <p class="font-semibold">{{ e.role }} · {{ e.org }}</p>
         {%- if e.summary %}<p class="mt-1 text-neutral-700 dark:text-neutral-300">{{ e.summary }}</p>{% endif %}
         {%- if e.projects.length %}
         <ul class="mt-2 flex flex-wrap gap-2 text-sm">
           {%- for slug in e.projects %}
           {%- for p in collections.projects %}{% if p.data.workUrl == (site.sites.work.origin + "/" + slug + "/") %}
-          <li><a href="{{ p.data.workUrl }}" class="underline">{{ p.data.title }}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens work.ngoclb.com)</span></a></li>
+          <li><a href="{{ p.data.workUrl }}" class="arc-chip">{{ p.data.title }}<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens work.ngoclb.com)</span></a></li>
           {%- endif %}{% endfor %}
           {%- endfor %}
         </ul>
@@ -61,9 +62,11 @@
     </ol>
     {%- if profile.education.length %}
     <h3 class="mt-8 mb-2 font-semibold">Education</h3>
+    <div class="arc-card arc-card--static">
     <ul class="space-y-1">
       {%- for ed in profile.education %}<li>{{ ed.start }} – {{ ed.end }} · {{ ed.school }}{% if ed.degree %} — {{ ed.degree }}{% endif %}</li>{% endfor %}
     </ul>
+    </div>
     {%- endif %}
   </section>
   {%- endif %}
@@ -80,11 +83,11 @@
 
   <section data-section="contact" aria-labelledby="contact-title">
     <h2 id="contact-title" class="mb-3 text-xl font-semibold">Contact</h2>
-    <ul class="space-y-1">
-      <li><a href="mailto:{{ profile.email }}" class="underline">{{ profile.email }}</a></li>
-      {%- for s in profile.social %}<li><a href="{{ s.url }}" rel="me noopener" class="underline">{{ s.label }}</a></li>{% endfor %}
+    <ul class="flex flex-wrap gap-3">
+      <li><a href="mailto:{{ profile.email }}" class="arc-btn">{{ profile.email }}</a></li>
+      {%- for s in profile.social %}<li><a href="{{ s.url }}" rel="me noopener" class="arc-btn">{{ s.label }}</a></li>{% endfor %}
     </ul>
-    <p class="mt-4 flex flex-wrap gap-4"><a href="{{ site.sites.blog.origin }}/" class="underline">Read the blog</a> <a href="{{ site.sites.work.origin }}/" class="underline">See my work</a></p>
+    <p class="mt-4 flex flex-wrap gap-3"><a href="{{ site.sites.blog.origin }}/" class="arc-btn">Read the blog</a> <a href="{{ site.sites.work.origin }}/" class="arc-btn">See my work</a></p>
   </section>
 </main>
 {% endblock %}

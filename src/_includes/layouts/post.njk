@@ -16,7 +16,7 @@
 {% block content %}
     {% include "partials/reading-progress.njk" %}
     <article lang="{{ articleLang }}" class="mx-auto max-w-prose">
-      <header class="mb-6">
+      <header class="mb-6 border-b-2 border-(--arc-ink) pb-6">
         <h1 class="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">{{ title }}</h1>
         <p class="arc-mono mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-neutral-600 dark:text-neutral-400">
           <time datetime="{{ page.date | isoDate }}">{{ rawDate | readableDate }}</time>
@@ -34,7 +34,7 @@
         {%- endif %}
       </header>
       {%- if feat and showFeaturedImage !== false %}
-      <img src="{{ feat.src }}" alt="" loading="eager" fetchpriority="high" class="mb-8 h-auto w-full rounded-lg">
+      <img src="{{ feat.src }}" alt="" loading="eager" fetchpriority="high" class="mb-8 h-auto w-full rounded-[6px] border border-(--arc-ink)">
       {%- endif %}
       {% include "partials/toc.njk" %}
       <div class="prose prose-lg max-w-none dark:prose-invert prose-pre:overflow-x-auto prose-img:rounded">
@@ -65,8 +65,10 @@
         {%- if pn.newer %}<a href="{{ pn.newer.url }}" rel="next" class="arc-card arc-card--flat text-right"><span class="arc-mono arc-muted block text-xs uppercase tracking-wider">Newer →</span><span class="font-medium">{{ pn.newer.data.title }}</span></a>{% endif %}
       </nav>
       {%- endif %}
+      <div class="arc-after">
       {% include "partials/related.njk" %}
       {% include "partials/comments.njk" %}
+      </div>
     </article>
 {% endblock %}
 

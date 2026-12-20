@@ -21,7 +21,7 @@ export const SITES = {
     description: "Selected projects by Ngoc Luong — web, WordPress and mobile apps.",
     blurb: "Selected projects, web to mobile",
     feed: false,
-    comments: true,
+    comments: false, // spec 007 FR-048: thread cũ giữ trên GitHub Discussions
     outDir: "_site/work",
     templates: "src/sites/work/",
     content: ["content/projects"],
@@ -39,6 +39,7 @@ export const SITES = {
     templates: "src/sites/about/",
     content: ["content/about"],
     taxonomies: [],
+    logoHome: "hub", // spec 007 FR-030: site một trang — logo header về hub, không cần mục `~` trong menu
   },
 };
 

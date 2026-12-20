@@ -3,6 +3,7 @@
 @import "./brand.css";
 @import "./arcade.css" layer(components);
 @import "./arcade-site.css" layer(components);
+@import "./arcade-prose.css";
 @plugin "@tailwindcss/typography";
 /* list-view: áp trong container [data-listing] (gồm chính container) khi <html data-view="list">, và luôn áp trong [data-compact] (bài liên quan); card ở chỗ khác là grid */
 @custom-variant in-dialog (&:where(dialog *));
@@ -19,6 +20,7 @@
 @source not "../../../legacy-domain";
 @source not "../../../specs/006-arcade-theme-sites"; /* tài liệu spec 006 nhắc nhiều tên class — không để Tailwind sinh class thừa */
 @source not "../../../specs/004-hub"; /* tài liệu spec 004 chứa từ như "transition" không phải class; specs/001–003 vốn đã bị quét, giữ nguyên */
+@source not "../../../specs/007-arcade-reading-about"; /* tài liệu spec 007 nhắc nhiều tên class — không để Tailwind sinh class thừa */
 
 /* Font mono arcade (spec 006): 1 file tự host; `optional` ⇒ không swap muộn ⇒ không CLS. `?v=` do fingerprint-assets gắn vào url(). */
 @font-face {
@@ -71,7 +73,7 @@ pre code { background: none !important; padding: 0 !important; color: inherit; f
 .token.variable, .token.attr-name, .token.parameter { color: var(--tok-var); }
 .highlight-line { display: inline-block; width: 100%; background: var(--tok-hl); }
 pre[data-linenos] code { counter-reset: ln; }
-pre[data-linenos] .ln { display: block; }
+pre[data-linenos] .ln { display: inline; }
 pre[data-linenos] .ln::before { counter-increment: ln; content: counter(ln); display: inline-block; width: 2.5ch; margin-right: 1.25ch; text-align: right; color: var(--tok-comment); user-select: none; }
 
 /* ---- Embed, figure, bảng, footnote, KaTeX ---- */
@@ -95,13 +97,12 @@ pre[data-linenos] .ln::before { counter-increment: ln; content: counter(ln); dis
 .footnotes { font-size: .875em; border-top: 1px solid var(--color-neutral-200); margin-top: 2rem; }
 .dark .footnotes { border-color: var(--color-neutral-800); }
 .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
-.toc ol { list-style: decimal; padding-left: 1.25rem; }
-.toc ol ol { list-style: lower-alpha; }
-.toc a { display: inline-block; padding: .15rem 0; color: var(--color-neutral-700); text-decoration: none; }
+.toc ol { list-style: none; padding-left: 0; }
+.toc ol ol { padding-left: .75rem; }
+.toc a { display: block; padding: .2rem 0 .2rem .5rem; border-left: 3px solid transparent; font-size: .85rem; color: var(--arc-muted); text-decoration: none; }
 .toc a:hover { text-decoration: underline; }
-.toc a[aria-current] { color: var(--color-primary-700); font-weight: 600; }
-.dark .toc a { color: var(--color-neutral-200); }
-.dark .toc a[aria-current] { color: var(--color-primary-400); }
+.toc a[aria-current] { border-left-color: var(--c); font-weight: 600; color: inherit; }
+@media (forced-colors: active) { .toc a[aria-current] { border-left-color: Highlight; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

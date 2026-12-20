@@ -1,10 +1,13 @@
 {%- from "partials/logo.njk" import logo %}
 <header class="sticky top-0 z-40 border-b-2 border-(--arc-ink) bg-white/90 backdrop-blur dark:bg-neutral-950/90" x-data="{ open: false }" x-on:keydown.escape="open = false">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-2">
-    <a href="{{ site.url }}/" aria-label="ngoclb — {{ site.name }} home" class="inline-flex items-center text-neutral-900 dark:text-neutral-50">{{ logo("h-7 w-auto sm:h-8", 104, 28, "hdr", true) }}</a>
+    <a href="{{ site.logoHref }}" aria-label="{{ site.logoLabel }}" class="inline-flex items-center text-neutral-900 dark:text-neutral-50">{{ logo("h-7 w-auto sm:h-8", 104, 28, "hdr", true) }}</a>
     <div class="flex items-center gap-2">
       <nav aria-label="Main" class="hidden sm:block">
         <ul class="flex items-center gap-1">
+          {%- if site.hubInMenu %}
+          <li><a href="{{ site.hub.url }}" class="arc-nav rounded-md px-3 py-2 normal-case text-neutral-700 hover:bg-neutral-100 dark:text-neutral-200 dark:hover:bg-neutral-800" title="ngoclb.com — all sites"><span aria-hidden="true">~</span><span class="sr-only">{{ site.hub.label }}</span></a></li>
+          {%- endif %}
           {%- for item in site.menu %}
           <li><a href="{{ item.url }}" class="arc-nav rounded-md px-3 py-2 hover:bg-neutral-100 dark:hover:bg-neutral-800 {{ 'text-neutral-900 dark:text-white' if item.current else 'text-neutral-700 dark:text-neutral-200' }}"{% if item.current %} aria-current="{{ 'page' if page.url == '/' else 'true' }}"{% endif %}>{% if item.current %}<span aria-hidden="true">▶ </span>{% endif %}{{ item.name }}</a></li>
           {%- endfor %}
@@ -18,6 +21,9 @@
   </div>
   <nav id="mobile-menu" aria-label="Mobile" x-show="open" x-cloak class="border-t-2 border-(--arc-ink) px-4 py-2 sm:hidden">
     <ul>
+      {%- if site.hubInMenu %}
+      <li><a href="{{ site.hub.url }}" class="arc-nav flex min-h-11 items-center rounded-md px-3 py-3 normal-case hover:bg-neutral-100 dark:hover:bg-neutral-800"><span aria-hidden="true">~&nbsp;</span>{{ site.hub.label }}</a></li>
+      {%- endif %}
       {%- for item in site.menu %}
       <li><a href="{{ item.url }}" class="arc-nav flex min-h-11 items-center rounded-md px-3 py-3 hover:bg-neutral-100 dark:hover:bg-neutral-800"{% if item.current %} aria-current="{{ 'page' if page.url == '/' else 'true' }}"{% endif %}>{% if item.current %}<span aria-hidden="true">▶ </span>{% endif %}{{ item.name }}</a></li>
       {%- endfor %}

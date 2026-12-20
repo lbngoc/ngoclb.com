@@ -24,7 +24,7 @@ arcDecor: true
         {%- endfor %}
       </nav>
       <nav aria-label="Filter by technology">
-        <p aria-hidden="true" class="mb-2 hidden text-xs font-semibold uppercase tracking-wide text-neutral-600 dark:text-neutral-400 lg:block">Technology</p>
+        <p aria-hidden="true" class="arc-label mb-2 hidden lg:block"><span>&gt; </span>Technology</p>
         <ul id="tech-list" class="flex gap-3 overflow-x-auto px-1 pb-2 pt-1 lg:flex-wrap lg:overflow-visible lg:p-0">
           {%- for t in chips %}
           <li data-chip-li="{{ t.slug }}" class="shrink-0{% if t.rank >= 8 %} lg:hidden{% endif %}"{% if t.rank >= 8 %} x-bind:class="{ 'lg:hidden': !expanded && active !== '{{ t.slug }}' }"{% endif %}>
@@ -45,11 +45,11 @@ arcDecor: true
       <div>
         {%- for g in years %}
         <section data-year="{{ g.year }}" data-year-sec data-techs="{{ g.techs }}" id="y-{{ g.year }}" aria-labelledby="y-{{ g.year }}-h" class="mb-10 scroll-mt-20">
-          <h2 id="y-{{ g.year }}-h" class="sticky top-16 z-10 bg-white/90 py-2 text-xl font-semibold backdrop-blur dark:bg-neutral-950/90">{{ g.year }} · <span data-year-count data-total="{{ g.items | length }}" x-text="count($el.closest('section'))">{{ g.items | length }}</span> project<span data-year-plural x-text="count($el.closest('section')) === 1 ? '' : 's'">{% if g.items | length != 1 %}s{% endif %}</span></h2>
-          <ol class="relative mt-4 space-y-8 border-l border-neutral-200 pl-6 dark:border-neutral-800">
+          <h2 id="y-{{ g.year }}-h" class="arc-mono sticky top-16 z-10 bg-white/90 py-2 text-xl font-semibold backdrop-blur dark:bg-neutral-950/90">{{ g.year }} · <span data-year-count data-total="{{ g.items | length }}" x-text="count($el.closest('section'))">{{ g.items | length }}</span> project<span data-year-plural x-text="count($el.closest('section')) === 1 ? '' : 's'">{% if g.items | length != 1 %}s{% endif %}</span></h2>
+          <ol class="relative mt-4 space-y-8 border-l-2 border-(--arc-ink) pl-6">
             {%- for project in g.items %}
             <li data-card data-techs="{% for t in project.data.technologies %}{{ t | urlize }}{% if not loop.last %} {% endif %}{% endfor %}"
-              class="relative before:absolute before:-left-[1.95rem] before:top-6 before:h-3 before:w-3 before:rounded-full before:bg-(--c)">
+              class="relative before:absolute before:-left-[1.95rem] before:top-6 before:h-3 before:w-3 before:rounded-none before:bg-(--c)">
               {%- set eager = (loop.first and g.year == years[0].year) %}
               {%- set headingLevel = 3 %}
               {%- set showYear = false %}
@@ -59,11 +59,11 @@ arcDecor: true
           </ol>
         </section>
         {%- endfor %}
-        <p class="mt-12 border-l border-dashed border-neutral-300 pl-6 text-neutral-700 dark:border-neutral-700 dark:text-neutral-300">More recent work is on <a href="{{ site.social.linkedin }}" rel="me noopener" class="underline">LinkedIn</a> and <a href="{{ site.social.github }}" rel="me noopener" class="underline">GitHub</a>.</p>
+        <p class="arc-muted mt-12">More recent work is on <a href="{{ site.social.linkedin }}" rel="me noopener" class="arc-link">LinkedIn</a> and <a href="{{ site.social.github }}" rel="me noopener" class="arc-link">GitHub</a>.</p>
       </div>
       <dialog x-ref="dialog" aria-labelledby="project-title" x-on:cancel.prevent="close()" x-on:click="onBackdrop($event)"
-        class="relative m-auto w-full max-w-4xl rounded-xl bg-white p-0 text-neutral-900 backdrop:bg-black/70 dark:bg-neutral-900 dark:text-neutral-100 max-sm:h-dvh max-sm:max-h-none max-sm:w-screen max-sm:max-w-none max-sm:rounded-none lg:h-[min(90dvh,48rem)] lg:max-w-6xl lg:overflow-hidden lg:data-[nomedia]:h-auto">
-        <button type="button" x-on:click="close()" aria-label="Close" class="absolute right-2 top-2 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white hover:bg-black/70">{{ icon("close") }}</button>
+        class="arc-dialog relative m-auto w-full max-w-4xl bg-(--arc-card) p-0 text-neutral-900 backdrop:bg-black/70 dark:text-neutral-100 max-sm:h-dvh max-sm:max-h-none max-sm:w-screen max-sm:max-w-none lg:h-[min(90dvh,48rem)] lg:max-w-6xl lg:overflow-hidden lg:data-[nomedia]:h-auto">
+        <div class="sticky top-0 z-20 flex h-0 justify-end"><button type="button" x-on:click="close()" aria-label="Close" class="arc-btn arc-btn--icon m-1.5">{{ icon("close") }}</button></div>
         <div x-ref="body" class="lg:h-full"></div>
       </dialog>
     </div>

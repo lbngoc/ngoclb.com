@@ -507,11 +507,12 @@ function checkArticle(html, pageUrl) {
       cssGzip: gzipSync(css, { level: 9 }).length,
       fontSize: existsSync(fontPath) ? statSync(fontPath).size : null,
       pages,
+      feed: site.feed && existsSync(join(SITE, "index.xml")) ? readFileSync(join(SITE, "index.xml"), "utf8") : undefined,
     });
     for (const e of r.errors) fail("arcade", e);
     arcadeLine =
       `arcade: css ${r.info.cssGzip} B (mốc ${r.info.base} + ${r.info.delta}) · font ${r.info.fontSize} B · ` +
-      `decor ${r.info.decorPages ?? 0} trang · đọc ${r.info.readPages} trang sạch`;
+      `decor ${r.info.decorPages ?? 0} trang · đọc ${r.info.readPages} trang sạch · khung code ${r.info.codeFrames} (nhãn ${r.info.labeled})`;
   }
 }
 
