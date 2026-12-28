@@ -149,6 +149,10 @@ export const aliases = [
   "to": "https://work.ngoclb.com/"
  },
  {
+  "from": "/project/verso",
+  "to": "https://work.ngoclb.com/verso/"
+ },
+ {
   "from": "/project/itviecs-blog",
   "to": "https://work.ngoclb.com/itviecs-blog/"
  },
@@ -345,6 +349,18 @@ export const aliases = [
   "to": "https://work.ngoclb.com/technologies/ruby-on-rails/"
  },
  {
+  "from": "/technologies/rust",
+  "to": "https://work.ngoclb.com/technologies/rust/"
+ },
+ {
+  "from": "/technologies/svelte",
+  "to": "https://work.ngoclb.com/technologies/svelte/"
+ },
+ {
+  "from": "/technologies/tauri",
+  "to": "https://work.ngoclb.com/technologies/tauri/"
+ },
+ {
   "from": "/technologies/translator-api",
   "to": "https://work.ngoclb.com/technologies/translator-api/"
  },
@@ -355,6 +371,10 @@ export const aliases = [
  {
   "from": "/technologies/visual-composer",
   "to": "https://work.ngoclb.com/technologies/visual-composer/"
+ },
+ {
+  "from": "/technologies/vite",
+  "to": "https://work.ngoclb.com/technologies/vite/"
  },
  {
   "from": "/technologies/webpack",
